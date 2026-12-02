@@ -268,7 +268,27 @@ Retoma una conversación anterior:
 Una **Skill** le enseña a Genie una tarea repetible con un formato fijo. La invocas con `/` y puedes compartirla con tu
 equipo. En este repo hay 3 skills listas en [`skills/`](skills/).
 
+La idea de esta sección es **ver la diferencia entre el antes y el después** de tener una skill: primero pides el
+briefing como un prompt largo y manual; luego lo conviertes en skill y lo vuelves a pedir con un solo comando.
+
 > ⚠️ Las skills son de **Genie One**, no del room del Agent "Cobranza". Créalas desde el menú de Genie One.
+
+### Paso 1 — Antes de la skill (prompt manual)
+
+Primero resuelve la tarea "a mano". En un **New chat** de Genie One pega este prompt completo:
+
+```text
+Dame un briefing ejecutivo del estado de la cartera. Debe incluir: (1) saldo total en mora y nº de deudores,
+(2) desglose por campaña, (3) top 3 regiones por saldo, (4) tasa de cobertura (provisión/capital),
+(5) los 5 deudores de mayor saldo y (6) 3 alertas accionables. Cifras en millones de COP y preséntalo con
+títulos y viñetas.
+```
+
+Funciona, pero fíjate en el costo: tuviste que **escribir y recordar todo el formato**, y la próxima vez (o cualquier
+colega) tendría que volver a redactar el mismo párrafo para obtener un resultado consistente. Esto es justo lo que una
+skill elimina.
+
+### Paso 2 — Crea la skill
 
 **Dónde están las skills.** En la navegación izquierda de Genie One verás varias opciones: **Agent**, **Discover**,
 **My Stuff**, **Schedules** y **Customizations**. Las skills viven en **Customizations**.
@@ -287,11 +307,19 @@ Debe incluir: (1) saldo total en mora y nº de deudores, (2) desglose por campa�
 Cifras en millones de COP y preséntalo con títulos y viñetas.
 ```
 
-Genie crea la skill y la guarda en `/Workspace/Users/{tu-correo}/.assistant/skills/`. Invócala escribiendo `/`:
+Genie crea la skill y la guarda en `/Workspace/Users/{tu-correo}/.assistant/skills/`.
+
+### Paso 3 — Después de la skill (mismo resultado, un solo comando)
+
+Ahora pide **exactamente el mismo briefing**, pero sin reescribir nada: en un **New chat** escribe `/` y selecciona
+la skill:
 
 ```text
 /briefing-cartera-semanal
 ```
+
+Mismo resultado que en el Paso 1, pero ahora es **un comando, repetible y compartible**: cualquier persona del equipo
+obtiene el mismo formato sin tener que recordar el prompt. Esa es la diferencia que aporta la skill.
 
 **Opción 2 — subir una skill ya preparada.** En el mismo **Customizations → New**, elige **subir desde el computador** y
 sube una carpeta de [`skills/`](skills/) (por ejemplo `analisis-promesas-pago`). Útil si prefieres partir de una skill
