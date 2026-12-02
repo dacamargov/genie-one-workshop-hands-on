@@ -268,25 +268,21 @@ Retoma una conversación anterior:
 Una **Skill** le enseña a Genie una tarea repetible con un formato fijo. La invocas con `/` y puedes compartirla con tu
 equipo. En este repo hay 3 skills listas en [`skills/`](skills/).
 
-La idea de esta sección es **ver la diferencia entre el antes y el después** de tener una skill: primero pides el
-briefing como un prompt largo y manual; luego lo conviertes en skill y lo vuelves a pedir con un solo comando.
+La idea de esta sección es **ver la diferencia entre el antes y el después** de tener una skill: le pides lo mismo a
+Genie con un prompt sencillo, pero el resultado cambia por completo una vez que existe la skill.
 
 > ⚠️ Las skills son de **Genie One**, no del room del Agent "Cobranza". Créalas desde el menú de Genie One.
 
-### Paso 1 — Antes de la skill (prompt manual)
+### Paso 1 — Antes de la skill (prompt sencillo)
 
-Primero resuelve la tarea "a mano". En un **New chat** de Genie One pega este prompt completo:
+En un **New chat** de Genie One pide el briefing con una sola frase, sin dar instrucciones de formato:
 
 ```text
-Dame un briefing ejecutivo del estado de la cartera. Debe incluir: (1) saldo total en mora y nº de deudores,
-(2) desglose por campaña, (3) top 3 regiones por saldo, (4) tasa de cobertura (provisión/capital),
-(5) los 5 deudores de mayor saldo y (6) 3 alertas accionables. Cifras en millones de COP y preséntalo con
-títulos y viñetas.
+Dame un briefing ejecutivo del estado de la cartera
 ```
 
-Funciona, pero fíjate en el costo: tuviste que **escribir y recordar todo el formato**, y la próxima vez (o cualquier
-colega) tendría que volver a redactar el mismo párrafo para obtener un resultado consistente. Esto es justo lo que una
-skill elimina.
+Mira lo que trae: una respuesta correcta pero **básica y variable** —probablemente un par de cifras o una tabla—, sin
+un formato ejecutivo fijo. Cada persona que pregunte así obtendrá algo distinto. Guarda esta respuesta para compararla.
 
 ### Paso 2 — Crea la skill
 
@@ -309,17 +305,19 @@ Cifras en millones de COP y preséntalo con títulos y viñetas.
 
 Genie crea la skill y la guarda en `/Workspace/Users/{tu-correo}/.assistant/skills/`.
 
-### Paso 3 — Después de la skill (mismo resultado, un solo comando)
+### Paso 3 — Después de la skill (mismo prompt sencillo, respuesta completa)
 
-Ahora pide **exactamente el mismo briefing**, pero sin reescribir nada: en un **New chat** escribe `/` y selecciona
-la skill:
+Ahora, en un **New chat**, haz **exactamente la misma pregunta sencilla** del Paso 1:
 
 ```text
-/briefing-cartera-semanal
+Dame un briefing ejecutivo del estado de la cartera
 ```
 
-Mismo resultado que en el Paso 1, pero ahora es **un comando, repetible y compartible**: cualquier persona del equipo
-obtiene el mismo formato sin tener que recordar el prompt. Esa es la diferencia que aporta la skill.
+Esta vez Genie reconoce la skill y responde con el **briefing ejecutivo completo**: saldo total y nº de deudores,
+desglose por campaña, top 3 regiones, tasa de cobertura, top 5 deudores y 3 alertas accionables —con el mismo formato
+siempre—. Mismo prompt sencillo, resultado muchísimo más rico y consistente. Esa es la diferencia que aporta la skill.
+
+> 💡 También puedes invocarla de forma explícita escribiendo `/` y eligiendo `/briefing-cartera-semanal`.
 
 **Opción 2 — subir una skill ya preparada.** En el mismo **Customizations → New**, elige **subir desde el computador** y
 sube una carpeta de [`skills/`](skills/) (por ejemplo `analisis-promesas-pago`). Útil si prefieres partir de una skill
