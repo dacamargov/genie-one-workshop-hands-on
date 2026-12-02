@@ -268,28 +268,17 @@ Retoma una conversación anterior:
 Una **Skill** le enseña a Genie una tarea repetible con un formato fijo. La invocas con `/` y puedes compartirla con tu
 equipo. En este repo hay 3 skills listas en [`skills/`](skills/).
 
-> ⚠️ Recuerda: las skills son de **Genie One** (su chat propio), no del room del Agent. Haz todo esto desde Genie One
-> (**New chat / Ask**). Si pides crear una skill dentro del room del Agent "Cobranza", verás un mensaje de que *"no se
-> pueden guardar skills en esta plataforma"*: es porque el room del Agent no es Genie One.
+> ⚠️ Las skills son de **Genie One**, no del room del Agent "Cobranza". Créalas desde el menú de Genie One.
 
-**Opción 1 (recomendada) — subir una skill ya preparada.** En la navegación izquierda de Genie One, **Customizations →
-Skills → + New → Upload Skills**, y sube una carpeta de [`skills/`](skills/) (por ejemplo `briefing-cartera-semanal`).
-Es el camino más confiable porque no depende de que la creación por chat esté habilitada. Luego invócala escribiendo `/`:
+**Dónde están las skills.** En la navegación izquierda de Genie One verás varias opciones: **Agent**, **Discover**,
+**My Stuff**, **Schedules** y **Customizations**. Las skills viven en **Customizations**.
 
-```text
-/briefing-cartera-semanal
-```
+**Opción 1 (la que usaremos) — crear la skill desde Genie:**
 
-```text
-/analisis-promesas-pago
-```
-
-```text
-/seguimiento-juridico
-```
-
-**Opción 2 — crear una skill dictándola** (si tu workspace tiene la creación de skills por chat habilitada). En un
-**New chat** de Genie One copia este prompt:
+1. En la navegación izquierda abre **Customizations**.
+2. Haz clic en **New**.
+3. Elige crear la skill **desde Genie** (la otra opción del menú es *subirla desde tu computador*).
+4. Describe la skill con este prompt:
 
 ```text
 Crea una skill llamada "briefing-cartera-semanal" que genere un briefing ejecutivo del estado de la cartera.
@@ -298,7 +287,23 @@ Debe incluir: (1) saldo total en mora y nº de deudores, (2) desglose por campa�
 Cifras en millones de COP y preséntalo con títulos y viñetas.
 ```
 
-Genie la guarda en `/Workspace/Users/{tu-correo}/.assistant/skills/` y la invocas igual con `/briefing-cartera-semanal`.
+Genie crea la skill y la guarda en `/Workspace/Users/{tu-correo}/.assistant/skills/`. Invócala escribiendo `/`:
+
+```text
+/briefing-cartera-semanal
+```
+
+**Opción 2 — subir una skill ya preparada.** En el mismo **Customizations → New**, elige **subir desde el computador** y
+sube una carpeta de [`skills/`](skills/) (por ejemplo `analisis-promesas-pago`). Útil si prefieres partir de una skill
+lista. Luego invócala con `/`:
+
+```text
+/analisis-promesas-pago
+```
+
+```text
+/seguimiento-juridico
+```
 
 > 💡 **Si tu workspace aún no tiene skills habilitadas**, no te detengas: pega el mismo texto del briefing como una
 > pregunta normal (sin la parte "Crea una skill llamada…", empezando por "Dame un briefing ejecutivo…") y Genie lo
@@ -310,7 +315,7 @@ Genie la guarda en `/Workspace/Users/{tu-correo}/.assistant/skills/` y la invoca
 Edita la skill briefing-cartera-semanal para que además compare el saldo de esta semana con el corte anterior y marque las regiones que empeoraron.
 ```
 
-**Compartir con el equipo:** **Customizations → Skills**, selecciona la skill → **Share** → elige catálogo y esquema y
+**Compartir con el equipo:** en **Customizations**, selecciona la skill → **Share** → elige catálogo y esquema y
 agrega usuarios/grupos. (Requiere los previews *Enhanced Unity AI Gateway* y *Unity Gateway skills in Genie*, que
 habilita un admin; ver la [doc de Skills](https://docs.databricks.com/aws/en/genie-one/skills).)
 
