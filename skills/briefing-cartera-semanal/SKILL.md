@@ -1,6 +1,6 @@
 ---
 name: briefing-cartera-semanal
-description: Genera un briefing ejecutivo semanal del estado de la cartera de cobranza en mora. Úsala cuando pidan el "briefing de cartera", el "resumen semanal de cartera" o la "foto de cartera". Resume saldo, composición por campaña y región, cobertura de provisión, top deudores y alertas accionables, en millones de COP.
+description: Genera un briefing ejecutivo del estado de la cartera de cobranza en mora. Úsala siempre que pidan un "briefing ejecutivo del estado de la cartera", un "briefing de cartera", el "resumen semanal de cartera", el "estado de la cartera" o la "foto de cartera". Resume saldo, composición por campaña y región, cobertura de provisión, top deudores y alertas accionables, en millones de COP.
 ---
 
 # Briefing semanal de cartera
