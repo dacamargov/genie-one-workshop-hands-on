@@ -356,13 +356,25 @@ artefacto con el **resumen ejecutivo** y luego una **presentación** (deck de l�
 
 > ⚠️ Artifacts está en **Beta**: un admin del workspace debe activarlo en **Previews**.
 
-**a) Crear un artefacto con el resumen ejecutivo** — después de analizar la cartera:
+**a) Crear un artefacto con el resumen ejecutivo** — después de analizar la cartera. Pídele un diseño profesional y
+**filtros dinámicos** para que el comité pueda explorar la data en vivo:
 
 ```text
-Crea un artefacto de una página con el resumen ejecutivo del estado de la cartera de este corte: situación general, riesgo por región, cobertura de provisión y 3 recomendaciones accionables. Audiencia: comité directivo.
+Crea un artefacto profesional de una página con el resumen ejecutivo del estado de la cartera de este corte.
+Incluye: KPIs principales arriba (saldo total en mora, nº de deudores, tasa de cobertura), situación general,
+riesgo por región, composición por campaña y 3 recomendaciones accionables. Usa un diseño limpio tipo dashboard,
+con tarjetas de KPIs, títulos claros y gráficos (barras y dona). Agrega filtros dinámicos interactivos por región
+y por campaña que actualicen todos los gráficos y KPIs al seleccionarlos. Cifras en millones de COP. Audiencia:
+comité directivo.
 ```
 
-Ábrelo desde el hilo. Puedes editarlo (modos **View / Edit / Data**) y usar **Ask Genie** sobre cualquier gráfico o número.
+Ábrelo desde el hilo. Puedes editarlo (modos **View / Edit / Data**), probar los **filtros** de región y campaña, y
+usar **Ask Genie** sobre cualquier gráfico o número. Si algún filtro o gráfico no sale como quieres, refínalo en el
+mismo hilo, por ejemplo:
+
+```text
+Haz que el filtro de región sea un menú desplegable y agrega un filtro por rango de días de mora.
+```
 
 **b) Crear una presentación (slides)** — ya es algo diferente, un deck de láminas:
 
