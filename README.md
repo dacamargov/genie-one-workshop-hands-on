@@ -17,6 +17,11 @@ El recorrido es el siguiente:
 > que ya tienes en producción). No se generan datos: Genie One trabaja sobre tu catálogo y esquema tal cual. Las cifras de
 > "respuesta esperada" que aparecen abajo son de un entorno de ejemplo y sirven solo como referencia de **cómo debe
 > verse** una buena respuesta.
+>
+> 🧪 **¿No tienes los datos a mano para practicar?** Ejecuta el notebook
+> [`notebooks/generar_tablas_workshop.py`](notebooks/generar_tablas_workshop.py) en Databricks: crea las **10 tablas**
+> con su esquema exacto y las puebla con **datos sintéticos** (parametrizable por catálogo, esquema y nº de clientes).
+> Así reproduces el entorno de ejemplo de este README. Con datos reales, sáltalo.
 
 ---
 
@@ -500,6 +505,8 @@ semana, (3) comparte tu mejor skill con el equipo.
 ```
 genie-one-workshop-hands-on/
 ├── README.md                             # este workshop completo, de arriba a abajo
+├── notebooks/
+│   └── generar_tablas_workshop.py        # crea y puebla las 10 tablas (entorno de ejemplo)
 └── skills/
     ├── briefing-portafolio-360/SKILL.md  # briefing ejecutivo del portafolio
     ├── analisis-cartera-riesgo/SKILL.md  # cartera por producto, mora y calificación
