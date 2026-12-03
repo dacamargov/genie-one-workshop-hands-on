@@ -6,13 +6,15 @@ crédito, captación, garantías y transaccionalidad), en lenguaje natural y **s
 
 El recorrido es el siguiente:
 
-1. El facilitador crea una sola vez un **Genie Agent** sobre las tablas del core bancario (sección 3).
-2. A partir de ahí, cada participante va **bajando por esta página** y copiando/pegando los prompts tal cual: primero
-   preguntas de negocio sobre la cartera y el riesgo, luego captación, clientes y transaccionalidad; después memoria,
-   *skills*, artefactos, presentaciones, tareas programadas y conectores.
+1. Cada participante va **bajando por esta página** y copiando/pegando los prompts tal cual: primero preguntas de
+   negocio sobre la cartera y el riesgo, luego captación, clientes y transaccionalidad; después memoria, *skills*,
+   artefactos, presentaciones, tareas programadas y conectores.
+2. *(Opcional)* El facilitador puede crear una sola vez un **Genie Agent** (sección 3) para curar el contexto y afinar
+   la precisión. **No es obligatorio:** Genie One ya responde sobre tus tablas directamente, apoyándose en la
+   **ontología de Unity Catalog** (los comentarios de tablas y columnas, métricas y semántica que traen tus datos).
 
 > 📊 **Datos reales, mismo esquema.** Este workshop se corre sobre **tus propias tablas** del core bancario (las mismas
-> que ya tienes en producción). No se generan datos: solo apuntas el Genie Agent a tu catálogo y esquema. Las cifras de
+> que ya tienes en producción). No se generan datos: Genie One trabaja sobre tu catálogo y esquema tal cual. Las cifras de
 > "respuesta esperada" que aparecen abajo son de un entorno de ejemplo y sirven solo como referencia de **cómo debe
 > verse** una buena respuesta.
 
@@ -28,7 +30,8 @@ El recorrido es el siguiente:
 | **Databricks Assistant** | Habilitado (requisito de Genie). |
 | **Tus tablas del core** | Las 10 tablas del esquema (ver sección 2) cargadas en un catálogo/esquema sobre el que tengas acceso. |
 
-> 👤 **Facilitador:** haz la sección 3 **antes** del workshop y comparte el Genie Agent con los participantes.
+> 👤 **Facilitador:** la sección 3 (crear un Genie Agent) es **opcional**. Si decides usarlo, créalo **antes** del
+> workshop y compártelo con los participantes.
 
 ---
 
@@ -60,18 +63,26 @@ su actividad. Son 10 tablas que se cruzan por el **código de cliente** y por el
 
 > ⚠️ **El número de operación tiene tipos distintos:** es numérico en `tbl_sb_dato_operacion.do_operacion` y texto en
 > `tbl_sb_dato_cuota_pry.dc_toperacion`, `tbl_sb_dato_garantia.dg_toperacion` y `tbl_sb_dato_deudores.de_toperacion`.
-> Para cruzarlas hay que convertir **ambos lados** con `CAST(... AS BIGINT)`. Esto queda resuelto en las instrucciones
-> del Genie Agent (sección 3), así que los participantes nunca lidian con eso.
+> Para cruzarlas hay que convertir **ambos lados** con `CAST(... AS BIGINT)`. Genie One lo resuelve por ti en lenguaje
+> natural y, si creas el Genie Agent (sección 3, opcional), queda explícito en sus instrucciones. En cualquier caso,
+> los participantes nunca lidian con eso.
 
 ---
 
-## 3. Preparación: crear el Genie Agent (facilitador)
+## 3. (Opcional) Afinar la precisión con un Genie Agent
 
-Genie One primero busca un **Genie Agent** relevante y, si lo encuentra, lo usa para responder
-([cómo funciona el chat](https://docs.databricks.com/aws/en/genie-one/chat)). Un Agent curado mejora mucho la precisión.
+> ℹ️ **Este paso es opcional.** Genie One ya responde sobre tus tablas directamente, apoyándose en la **ontología de
+> Unity Catalog** (los comentarios de tablas y columnas que ya traen tus datos). **No necesitas un Genie Agent para
+> empezar el workshop**; puedes saltar a la sección 4.
 
-> 👤 **Esta sección la hace solo el facilitador, una sola vez.** Los participantes **no** pasan por aquí: empiezan en
-> la sección 4 y en todo el workshop solo escriben en lenguaje natural, nunca código.
+Cuando Genie One recibe una pregunta, primero busca un **Genie Agent** relevante; si lo encuentra, lo usa, y **si no,
+responde buscando directamente en tus datos y tu ontología**
+([cómo funciona el chat](https://docs.databricks.com/aws/en/genie-one/chat)). Por eso crear un Agent curado es una forma
+de **subir la precisión y el enrutamiento** —especialmente útil cuando hay muchas tablas o cruces delicados, como el
+`CAST` entre operación y cuotas—, no un requisito para que Genie One funcione.
+
+> 👤 **Si decides crearlo, lo hace solo el facilitador, una sola vez.** Los participantes **no** pasan por aquí: empiezan
+> en la sección 4 y en todo el workshop solo escriben en lenguaje natural, nunca código.
 
 **Pasos (una sola vez):**
 
@@ -146,9 +157,9 @@ Estilo: responde en espanol, tono ejecutivo y conciso. Cuando sea util muestra u
 Abre Genie One y haz clic en **New chat** (o usa el modo **Ask**). El compute está en **Auto**: no hay que configurar nada.
 
 > ⚠️ **Importante — dónde escribir.** Todo el workshop (secciones 4 a 11) se hace en el chat de **Genie One**
-> (**New chat / Ask**), **no** dentro del room del Genie Agent "Banca360". Genie One usa el Agent **por detrás** para
-> responder tus preguntas de datos, pero las funciones de skills, memoria, artefactos, presentaciones y tareas
-> programadas viven en Genie One. Si escribes dentro del room del Agent, esas funciones no estarán disponibles.
+> (**New chat / Ask**), **no** dentro del room de un Genie Space/Agent. Las funciones de skills, memoria, artefactos,
+> presentaciones y tareas programadas viven en **Genie One**; si escribes dentro del room de un Genie Space, esas
+> funciones no estarán disponibles. (Si creaste el Agent de la sección 3, Genie One lo usará automáticamente por detrás.)
 
 Copia este primer prompt:
 
@@ -297,7 +308,7 @@ equipo. En este repo hay 3 skills listas en [`skills/`](skills/).
 La idea de esta sección es **ver la diferencia entre el antes y el después** de tener una skill: le pides lo mismo a
 Genie con un prompt sencillo, pero el resultado cambia por completo una vez que existe la skill.
 
-> ⚠️ Las skills son de **Genie One**, no del room del Agent "Banca360". Créalas desde el menú de Genie One.
+> ⚠️ Las skills son de **Genie One**, no del room de un Genie Space/Agent. Créalas desde el menú de Genie One.
 
 ### Paso 1 — Antes de la skill (prompt sencillo)
 
