@@ -187,12 +187,6 @@ Pide una visualización:
 Muéstrame el saldo de la cartera de crédito por producto en un gráfico de barras.
 ```
 
-Refínala sin empezar de nuevo:
-
-```text
-Ahora ordénalo de mayor a menor y agrega el número de operaciones por producto.
-```
-
 > Respuesta esperada (entorno de ejemplo): crédito comercial e hipotecario a la cabeza, seguidos de vehículo, consumo,
 > libranza, microcrédito y tarjeta.
 
@@ -200,7 +194,7 @@ Ahora ordénalo de mayor a menor y agrega el número de operaciones por producto
 
 ## 5. Preguntas de negocio sobre la cartera de crédito
 
-Tres preguntas, cada una con gráfico y un insight de negocio. Copia una, mira la respuesta y conversa el hallazgo
+Dos preguntas, cada una con gráfico y un insight de negocio. Copia una, mira la respuesta y conversa el hallazgo
 antes de pasar a la siguiente.
 
 **a) ¿En qué productos está la cartera? — composición del portafolio de crédito**
@@ -220,15 +214,6 @@ Muéstrame el saldo de la cartera de crédito por producto en un gráfico de bar
 
 > 💡 *Insight:* si pocas regionales concentran la mayoría del saldo, ahí deben ir la gestión comercial y el seguimiento
 > de riesgo.
-
-**c) ¿Qué tan sana está la cartera? — mora y calificación de riesgo**
-
-```text
-Muéstrame el índice de mora de la cartera (saldo en mora sobre saldo total) y cómo se distribuye el saldo por calificación de riesgo (A a E) en un gráfico, resaltando cuánto saldo está en calificaciones C, D y E. Dime si la cartera está sana o deteriorada.
-```
-
-> 💡 *Insight:* une el índice de mora con la calificación; mucho saldo en C-D-E o un índice de mora alto son señales de
-> deterioro que anticipan provisiones.
 
 ---
 
@@ -285,20 +270,6 @@ Gestiona tus memorias:
 
 ```text
 ¿Qué memorias tienes guardadas sobre mí?
-```
-
-```text
-Actualiza mi memoria: ahora cubro las regionales Valle y Antioquia.
-```
-
-```text
-Olvida la memoria sobre la moneda, prefiero verlo sin convertir.
-```
-
-Retoma una conversación anterior:
-
-```text
-¿Recuerdas el análisis de captación por producto que hicimos antes? Retomémoslo y ahora desglósalo por regional.
 ```
 
 ---
